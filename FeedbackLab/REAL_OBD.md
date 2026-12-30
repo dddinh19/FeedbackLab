@@ -2,7 +2,7 @@
 
 ## Problem and data
 
-Given a historical policy's logged actions, click outcomes and action propensities, estimate whether an alternative recommendation policy is worth a controlled online test. This is not another relevance-ranking model; it addresses the decision after a recommender has been built.
+Given a historical policy's logged actions, click outcomes and action propensities, estimate whether an alternative recommendation policy is worth a controlled online test. The evaluation focuses on the decision after a recommender has been built.
 
 Source: [ZOZO Open Bandit Dataset](https://huggingface.co/datasets/zozonext/open-bandit), [Saito et al., NeurIPS 2021](https://arxiv.org/abs/2008.07146). The dataset is CC BY 4.0. The full men's campaign contains uniform-random and Bernoulli Thompson-sampling (BTS) traffic. Use only position 1 (left slot), 34 possible items, anonymous categorical context and binary click. Propensity is the logged probability of recommending the item in that position. No slate-level or user-level treatment effect is claimed.
 
@@ -46,18 +46,19 @@ DR reward predictions are from earlier random traffic, independent of holdout ou
 
 ## Reproduce
 
-From portfolio root, use an environment with numpy, pandas and scikit-learn (the existing .venv-esci works).
+Run from the repository root after creating the Python 3.11 environment described in the [setup instructions](../README.md#run-the-simulation).
 
 ```sh
+.venv/bin/python -m pip install -r requirements-obd.txt
 mkdir -p FeedbackLab/data/raw/obd
 for policy in random bts; do
   curl -fL "https://huggingface.co/datasets/zozonext/open-bandit/resolve/main/$policy/men/men.csv?download=true" \
     -o "FeedbackLab/data/raw/obd/${policy}_men_full.csv"
 done
-.venv-esci/bin/python -m FeedbackLab.obd_benchmark
+./run.sh obd
 ```
 
-The smaller official GitHub sample also runs with `--sample`; it is a smoke test, not strong evidence. Full benchmark results: `outputs/obd_full_men/metrics.json` includes file hashes, counts, chronological split, validation decisions, estimator values, intervals and weight diagnostics. Synthetic experiment remains in `outputs/demo`. Public data is not committed to source control.
+For a smoke test, place the smaller official sample files `random_men.csv` and `bts_men.csv` in the same directory and run `./run.sh obd --sample`. A full run writes `FeedbackLab/outputs/obd_full_men/metrics.json` with file hashes, counts, chronological split, validation decisions, estimator values, intervals and weight diagnostics. The simulation writes separately to `FeedbackLab/outputs/demo`. Public data is not committed to source control.
 
 ## Recommended next action
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 import numpy as np
 from lab_common import manifest,render_table,write_csv,write_json
+from .dashboard import dashboard
 from .core import behavior_policy,check_support,crossfit_rewards,environment,estimate,policy_value,sample_log,sample_size
 
 
@@ -117,4 +118,5 @@ At 1,000 newly eligible users per day in total, recruitment alone takes approxim
 Use a fixed horizon; do not stop early based on repeatedly viewed p-values. Check sample-ratio mismatch, exposure logging, and missing outcomes before interpretation. Estimate the user-level absolute treatment effect with a 95% interval. Ship only if its lower bound exceeds zero, the observed improvement meets the agreed practical threshold, and every prespecified guardrail passes its agreed non-inferiority rule with multiplicity handled in advance. Otherwise retain control or redesign.
 Account for delayed outcomes, cross-device contamination, concurrent experiments, user churn, and treatment affecting logging. Record any exclusions before unblinding. Synthetic OPE results do not replace this experiment.
 ''')
+    (output/'index.html').write_text(dashboard(metrics), encoding='utf-8')
     return metrics

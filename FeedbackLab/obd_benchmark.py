@@ -1,5 +1,5 @@
 """Real-data off-policy evaluation, fixed slot in Open Bandit Dataset.
-No full-slate or user-level causal claim. Run from portfolio root.
+No full-slate or user-level causal claim. Run from the repository root.
 """
 from pathlib import Path
 import argparse, hashlib, json
